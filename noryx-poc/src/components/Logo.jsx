@@ -6,7 +6,7 @@
 export function Mark({ size = 34 }) {
   return (
     <img
-      src="/brand/noryx-mark.png"
+      src={import.meta.env.BASE_URL + 'brand/noryx-mark.png'}
       alt=""
       width={size}
       height={Math.round(size * 1.25)}

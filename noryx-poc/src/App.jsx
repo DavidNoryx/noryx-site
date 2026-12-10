@@ -17,6 +17,11 @@ const SITE = activeSite()
 const FINDINGS = activeFindings()
 import { BEATS, STATUS } from './narrative'
 
+// The website build shows the model only: no pitch, no scores, no export.
+const VIEWER =
+  import.meta.env.VITE_VIEWER === '1' ||
+  new URLSearchParams(window.location.search).has('viewer')
+
 const ALL_ON = Object.fromEntries(SENSORS.map((s) => [s.key, true]))
 const LAST = BEATS.length - 1
 
@@ -141,21 +146,21 @@ function BeatBlock({ index, beat }) {
 }
 
 export default function App() {
-  const [beat, setBeat] = useState(0)
+  const [beat, setBeat] = useState(VIEWER ? BEATS.length - 1 : 0)
   const [progress, setProgress] = useState(0)
   const [enabled, setEnabled] = useState(ALL_ON)
   const [threshold, setThreshold] = useState(0.25)
   const [selected, setSelected] = useState(null)
   const [exportState, setExportState] = useState('idle')
   const [probe, setProbe] = useState(null)
-  const [mode, setMode] = useState('story')
+  const [mode, setMode] = useState(VIEWER ? 'orbit' : 'story')
   const [isolated, setIsolated] = useState(null)
   const [tool, setToolState] = useState('orbit')
   const [measureInfo, setMeasureInfo] = useState(null)
   const measureApi = useRef(null)
   const walkApi = useRef(null)
   const [showPlan, setShowPlan] = useState(false)
-  const [xray, setXray] = useState(false)
+  const [xray, setXray] = useState(VIEWER)
   const [surfaceOn, setSurfaceOn] = useState(true)
   const [showErt, setShowErt] = useState(false)
   const [showTerrain, setShowTerrain] = useState(false)
@@ -216,12 +221,12 @@ export default function App() {
   // its final state through the closing argument.
   const sceneBeat = Math.max(0, Math.min(4, beat - 1))
   const showRadar = beat === 4
-  const showPanel = beat >= 5
+  const showPanel = !VIEWER && beat >= 5
   // The mark lights a plate per instrument as they are introduced.
   const lit = beat < 2 ? 3 : Math.min(3, 1 + Math.floor(progress * 3))
 
   return (
-    <div ref={trackRef} style={{ height: `${BEATS.length * 100}vh` }}>
+    <div ref={trackRef} style={{ height: VIEWER ? '100vh' : `${BEATS.length * 100}vh` }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#060d13]">
         <FusionScene
           beat={sceneBeat}
@@ -246,6 +251,7 @@ export default function App() {
 
         <Toolbar
           mode={mode}
+          viewer={VIEWER}
           tool={tool}
           setTool={setTool}
           backToStory={() => {
@@ -548,7 +554,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="border border-[#16293a] bg-[#0b1622]/85 px-3 py-2 backdrop-blur-sm">
+            <div className={`border border-[#16293a] bg-[#0b1622]/85 px-3 py-2 backdrop-blur-sm ${VIEWER ? 'hidden' : ''}`}>
               <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#4a6b85]">
                 Registration
               </div>
@@ -562,6 +568,11 @@ export default function App() {
             <span className="pb-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#4a6b85]">
               {beat >= 5 ? 'Drag to look around' : 'Scroll'}
             </span>
+            {VIEWER && (
+              <span className="pb-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#ffb164]">
+                Illustrative services · not survey data
+              </span>
+            )}
           </div>
         )}
         {beat < 2 && (

@@ -40,6 +40,7 @@ function Tool({ tool, active, onClick }) {
 
 export default function Toolbar({
   mode,
+  viewer,
   tool,
   setTool,
   backToStory,
@@ -147,7 +148,7 @@ export default function Toolbar({
           </button>
         )}
 
-        <button
+        {!viewer && (<button
           type="button"
           onClick={() => setShowRisk(!showRisk)}
           title="Excavation corridor, and records against measurement"
@@ -158,7 +159,7 @@ export default function Toolbar({
           }`}
         >
           Risk
-        </button>
+        </button>)}
 
         <button
           type="button"
@@ -211,7 +212,7 @@ export default function Toolbar({
           Plan drawing
         </button>
 
-        <span className="mx-1 h-6 w-px bg-[#24415a]" />
+        {!viewer && (<><span className="mx-1 h-6 w-px bg-[#24415a]" />
 
         <button
           type="button"
@@ -219,7 +220,7 @@ export default function Toolbar({
           className="border border-[#24415a] px-2.5 py-2 text-[10px] text-[#e6f0f7] transition-colors hover:border-[#e24b4a] hover:text-[#e24b4a] md:px-3 md:text-[11px]"
         >
           ← Back to presentation
-        </button>
+        </button></>)}
       </div>
 
       <p className="mt-2 text-center font-mono text-[9px] uppercase tracking-[0.16em] text-[#4a6b85]">
@@ -255,14 +256,14 @@ export default function Toolbar({
         {MAINS.map((run) => (
           <Run key={run.id} run={run} />
         ))}
-        <span
+        {!viewer && (<span
           className="hidden items-center border border-[#16293a] bg-[#0b1622]/85 px-2 font-mono text-[9px] uppercase tracking-[0.1em] text-[#4a6b85] backdrop-blur-md md:flex"
           title={Object.values(QL)
             .map((q) => `${q.label} — ${q.name}`)
             .join('\n')}
         >
           ASCE 38-22
-        </span>
+        </span>)}
       </div>
 
       {/* The connections: who is attached to it, and what is visible on top. */}

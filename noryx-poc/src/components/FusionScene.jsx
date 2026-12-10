@@ -595,7 +595,7 @@ export default function FusionScene({
     }
 
     // RGB layer: the Matterport mesh.
-    const draco = new DRACOLoader().setDecoderPath('/draco/')
+    const draco = new DRACOLoader().setDecoderPath(import.meta.env.BASE_URL + 'draco/')
     const gltf = new GLTFLoader().setDRACOLoader(draco)
     gltf.load(
       SITE.mesh,

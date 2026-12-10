@@ -80,7 +80,7 @@ export default function ErtSection({ compact = false }) {
 
   useEffect(() => {
     let dead = false
-    fetch('/ert/lines.json')
+    fetch(import.meta.env.BASE_URL + 'ert/lines.json')
       .then((r) => r.json())
       .then((doc) => {
         if (dead) return

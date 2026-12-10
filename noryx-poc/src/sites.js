@@ -140,7 +140,7 @@ export const SITE_STREET = {
     extent: { along: [-125, 125], across: [-125, 125] },
     storeyHeight: 51,
   },
-  mesh: '/helsinki/block.glb',
+  mesh: import.meta.env.BASE_URL + 'helsinki/block.glb',
   cloudPos: null,
   cloudCol: null,
   cloudCount: 0,
