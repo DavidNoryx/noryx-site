@@ -2,18 +2,18 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/en",
+      "source": "/he",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/en/",
+      "source": "/he/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/en/:path*",
-      "destination": "/",
+      "source": "/he/:path*",
+      "destination": "/:path*",
       "permanent": true
     }
   ]

@@ -1,18 +1,21 @@
 /* Builds the two indexable pages from one source.
    src/index.html is authored in English and carries the Hebrew dictionary.
-   English ships at the root as the primary language; Hebrew ships at /he/.
-   The previous layout had these the other way round, so /en/ is redirected to
-   the root rather than dropped, and the old /he redirect had to go: that path
-   is now a real page, not something to bounce away.
+   Hebrew ships at the root as the primary language; English ships at /en/.
+   (26.11.2026: flipped back. The buyers are Israeli authorities and
+   contractors. September's layout had English at the root and Hebrew at /he/,
+   so every /he/ address is redirected to the same page at the root.)
    Run: node build.mjs */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { DOCS, UPDATED, CONTACT_DETAILS, ENTITY } from './src/legal.mjs';
 
-const ROOT = 'C:/Users/david/Desktop/Noryx site 1';
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT  = path.join(ROOT, 'noryx');
 const SITE = 'https://noryx.io';
-const src  = fs.readFileSync(path.join(ROOT, 'src/index.html'), 'utf8');
+/* Git on Windows checks the source out with CRLF; the anchors below are
+   written with LF, so the source is normalised before anything is cut. */
+const src  = fs.readFileSync(path.join(ROOT, 'src/index.html'), 'utf8').split('\r\n').join('\n');
 
 /* ---- the Hebrew dictionary, read straight out of the source ---- */
 const a = src.indexOf('he:{'), b = src.indexOf('}};', a);
@@ -76,18 +79,18 @@ const TRACKERS = [
 ].join('\n');
 
 const HE = {
-  title: 'נוריקס | איתור ומיפוי תשתיות תת־קרקעיות, סריקות תלת־ממד ו-Scan-to-BIM',
-  desc: 'נוריקס ממפה ומתעדת את האתר שלכם מעל הקרקע ומתחתיה: איתור תשתיות תת־קרקעיות עם GPR, איתור אלקטרומגנטי ו-ERT, סריקות לייזר תלת־ממד, פוטוגרמטריה מרחפן, מדידות RTK-GNSS, Scan-to-BIM ותיעוד As-Built. פועלים בכל רחבי ישראל.',
-  keywords: 'תשתיות תת קרקעיות, מיפוי ואיתור תשתיות, מיפוי תשתיות תת קרקעיות, איתור תשתיות תת קרקעיות, איתור קווי תשתית, רדאר חודר קרקע, GPR, איתור אלקטרומגנטי, ERT, סריקת לייזר תלת ממד, LiDAR, סריקה תלת ממדית, Scan to BIM, ענן נקודות, תיעוד As Built, מדידות רחפן, פוטוגרמטריה, אורתופוטו, RTK GNSS, מדידות הנדסיות, מודל תלת ממד לאתר, DWG, RVT, BIM, נוריקס',
-  ogTitle: 'נוריקס | לראות מבעד לקרקע',
-  ogDesc: 'איתור ומיפוי תשתיות תת־קרקעיות, סריקות תלת־ממד ומיפוי אווירי, מאוחדים לתמונת מצב אחת של האתר שנפתחת בכל מכשיר.'
+  title: 'נוריקס | מדידה, איתור תשתיות תת־קרקעיות והנדסת תכנון',
+  desc: 'נוריקס מספקת מדידה, איתור תשתיות תת־קרקעיות והנדסת תכנון: מדידת מצב קיים, סריקות לייזר תלת־ממד, מיפוי רחפן, איתור תשתיות עם GPR ואיתור אלקטרומגנטי, Scan-to-BIM ותיעוד As-Built. פועלים בכל רחבי ישראל.',
+  keywords: 'מדידות, מודד מוסמך, מדידת מצב קיים, הנדסת תכנון, תשתיות תת קרקעיות, מיפוי ואיתור תשתיות, מיפוי תשתיות תת קרקעיות, איתור תשתיות תת קרקעיות, איתור קווי תשתית, רדאר חודר קרקע, GPR, איתור אלקטרומגנטי, ERT, סריקת לייזר תלת ממד, LiDAR, סריקה תלת ממדית, Scan to BIM, ענן נקודות, תיעוד As Built, מדידות רחפן, פוטוגרמטריה, אורתופוטו, RTK GNSS, מדידות הנדסיות, מודל תלת ממד לאתר, DWG, RVT, BIM, נוריקס',
+  ogTitle: 'נוריקס | מדידה, איתור תשתיות והנדסת תכנון',
+  ogDesc: 'מדידה, איתור תשתיות תת־קרקעיות והנדסת תכנון. תמונת מצב אחת ומדויקת של האתר, מעל הקרקע ומתחתיה.'
 };
-const EN_TITLE = 'Noryx | Underground Utility Mapping, 3D Laser Scanning and Scan-to-BIM';
+const EN_TITLE = 'Noryx | Survey, Underground Utility Locating and Design Engineering';
 
 function build(langCode) {
   const isHe = langCode === 'he';
   const dir  = isHe ? 'rtl' : 'ltr';
-  const here = isHe ? SITE + '/he/' : SITE + '/';
+  const here = isHe ? SITE + '/' : SITE + '/en/';
   let head = HEAD, body = BODY;
 
   if (isHe) {
@@ -126,9 +129,9 @@ function build(langCode) {
   head = head.replace(/<link rel="canonical" href="[^"]*">/,
     '<link rel="canonical" href="' + here + '">');
   head = head.replace(/<link rel="alternate" hreflang="en"[^>]*>/,
-    '<link rel="alternate" hreflang="en" href="' + SITE + '/">');
+    '<link rel="alternate" hreflang="en" href="' + SITE + '/en/">');
   head = head.replace(/<link rel="alternate" hreflang="he"[^>]*>/,
-    '<link rel="alternate" hreflang="he" href="' + SITE + '/he/">');
+    '<link rel="alternate" hreflang="he" href="' + SITE + '/">');
   head = head.replace(/<link rel="alternate" hreflang="x-default"[^>]*>/,
     '<link rel="alternate" hreflang="x-default" href="' + SITE + '/">');
   head = head.replace(/<meta property="og:url" content="[^"]*">/,
@@ -136,8 +139,8 @@ function build(langCode) {
 
   /* the toggle is two real links between two real pages */
   const toggle = isHe
-    ? '<span class="lang" role="group" aria-label="שפה"><a class="langlink" href="../" hreflang="en">EN</a><b aria-current="page">עב</b></span>'
-    : '<span class="lang" role="group" aria-label="Language"><b aria-current="page">EN</b><a class="langlink" href="he/" hreflang="he">עב</a></span>';
+    ? '<span class="lang" role="group" aria-label="שפה"><a class="langlink" href="en/" hreflang="en">EN</a><b aria-current="page">עב</b></span>'
+    : '<span class="lang" role="group" aria-label="Language"><b aria-current="page">EN</b><a class="langlink" href="../" hreflang="he">עב</a></span>';
   body = body.replace(/<span class="lang"[\s\S]*?<\/span>/, toggle);
 
   /* ship the right language from the first byte */
@@ -145,10 +148,10 @@ function build(langCode) {
   body = body.replace("applyLang('en');", "applyLang('" + langCode + "');");
 
   /* Assets sit at the deploy root, so the nested page reaches up one level.
-     That is now the Hebrew one. This has to run over the head as well: the
+     That is now the English one. This has to run over the head as well: the
      stylesheet lives there, and the screen background is declared in CSS,
      not in markup. */
-  if (isHe) {
+  if (!isHe) {
     const up = t => t
       .split('src="assets/').join('src="../assets/')
       .split("'assets/").join("'../assets/")
@@ -163,7 +166,7 @@ function build(langCode) {
     + head + '\n' + TRACKERS + '\n</head>\n<body>\n' + body + '\n</body>\n</html>\n';
 }
 
-for (const [code, dest] of [['en', 'index.html'], ['he', 'he/index.html']]) {
+for (const [code, dest] of [['he', 'index.html'], ['en', 'en/index.html']]) {
   console.log('building', code, '->', dest);
   const out = build(code);
   const p = path.join(OUT, dest);
@@ -295,8 +298,8 @@ function renderBlocks(doc, lg) {
 
 function legalPage(doc, lg) {
   const isHe = lg === 'he';
-  const here = SITE + (isHe ? '/he/' : '/') + doc.slug + '/';
-  const alt  = isHe ? '../../' + doc.slug + '/' : '../he/' + doc.slug + '/';
+  const here = SITE + (isHe ? '/' : '/en/') + doc.slug + '/';
+  const alt  = isHe ? '../en/' + doc.slug + '/' : '../../' + doc.slug + '/';
   const toggle = isHe
     ? '<span class="lang" role="group" aria-label="שפה"><a href="' + alt + '" hreflang="en">EN</a><b aria-current="page">עב</b></span>'
     : '<span class="lang" role="group" aria-label="Language"><b aria-current="page">EN</b><a href="' + alt + '" hreflang="he">עב</a></span>';
@@ -319,8 +322,8 @@ function legalPage(doc, lg) {
     + '<meta name="description" content="' + esc(doc.lede[lg]) + '">\n'
     + '<meta name="robots" content="index, follow">\n'
     + '<link rel="canonical" href="' + here + '">\n'
-    + '<link rel="alternate" hreflang="en" href="' + SITE + '/' + doc.slug + '/">\n'
-    + '<link rel="alternate" hreflang="he" href="' + SITE + '/he/' + doc.slug + '/">\n'
+    + '<link rel="alternate" hreflang="en" href="' + SITE + '/en/' + doc.slug + '/">\n'
+    + '<link rel="alternate" hreflang="he" href="' + SITE + '/' + doc.slug + '/">\n'
     + '<link rel="alternate" hreflang="x-default" href="' + SITE + '/' + doc.slug + '/">\n'
     + FONTS + '\n<style>\n' + LEGAL_CSS + '\n</style>\n' + TRACKERS + '\n</head>\n<body>\n'
     + '<a class="skip" href="#main">' + L.skip[lg] + '</a>\n'
@@ -344,7 +347,7 @@ function legalPage(doc, lg) {
 const DICT_HE = dict;
 for (const doc of DOCS) {
   for (const lg of ['en', 'he']) {
-    const p = path.join(OUT, lg === 'he' ? 'he/' + doc.slug : doc.slug, 'index.html');
+    const p = path.join(OUT, lg === 'en' ? 'en/' + doc.slug : doc.slug, 'index.html');
     fs.mkdirSync(path.dirname(p), { recursive: true });
     fs.writeFileSync(p, legalPage(doc, lg), 'utf8');
     console.log('  legal', lg, '->', path.relative(OUT, p), fs.statSync(p).size, 'bytes');
@@ -358,24 +361,24 @@ for (const doc of DOCS) {
    crawler had no reason to come back and look. Do not wire this to the build
    date: a lastmod that moves on every build is noise, and Google learns to
    ignore a sitemap that cries wolf. */
-const LASTMOD = '2026-09-24';
+const LASTMOD = '2026-11-26';
 
 /* the two crawl files follow the same two addresses */
 const url = (loc, pri) =>
   '  <url>\n    <loc>' + loc + '</loc>\n    <lastmod>' + LASTMOD + '</lastmod>\n'
   + '    <changefreq>monthly</changefreq>\n    <priority>' + pri + '</priority>\n'
-  + '    <xhtml:link rel="alternate" hreflang="he" href="' + SITE + '/he/"/>\n'
-  + '    <xhtml:link rel="alternate" hreflang="en" href="' + SITE + '/"/>\n'
+  + '    <xhtml:link rel="alternate" hreflang="he" href="' + SITE + '/"/>\n'
+  + '    <xhtml:link rel="alternate" hreflang="en" href="' + SITE + '/en/"/>\n'
   + '    <xhtml:link rel="alternate" hreflang="x-default" href="' + SITE + '/"/>\n  </url>\n';
 
 /* The legal pages carry their own hreflang pair, which is not the pair the
    two front pages share, so they cannot go through the same helper. */
 const legalUrl = slug =>
-  ['/' + slug + '/', '/he/' + slug + '/'].map(p =>
+  ['/' + slug + '/', '/en/' + slug + '/'].map(p =>
     '  <url>\n    <loc>' + SITE + p + '</loc>\n    <lastmod>' + LASTMOD + '</lastmod>\n'
     + '    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n'
-    + '    <xhtml:link rel="alternate" hreflang="en" href="' + SITE + '/' + slug + '/"/>\n'
-    + '    <xhtml:link rel="alternate" hreflang="he" href="' + SITE + '/he/' + slug + '/"/>\n'
+    + '    <xhtml:link rel="alternate" hreflang="en" href="' + SITE + '/en/' + slug + '/"/>\n'
+    + '    <xhtml:link rel="alternate" hreflang="he" href="' + SITE + '/' + slug + '/"/>\n'
     + '    <xhtml:link rel="alternate" hreflang="x-default" href="' + SITE + '/' + slug + '/"/>\n  </url>\n'
   ).join('');
 
@@ -383,19 +386,20 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n'
   + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
   + '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-  + url(SITE + '/', '1.0') + url(SITE + '/he/', '0.9')
+  + url(SITE + '/', '1.0') + url(SITE + '/en/', '0.9')
   + DOCS.map(d => legalUrl(d.slug)).join('')
   + '</urlset>\n', 'utf8');
 
 fs.writeFileSync(path.join(OUT, 'robots.txt'),
   'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n', 'utf8');
 
-/* Anything that ever pointed at the old /he/ path lands on the Hebrew root.
+/* Anything that ever pointed at the September /he/ paths lands on the same
+   page at the root, which is Hebrew again.
    The same rule is written twice because the two hosts read different files:
    Netlify reads _redirects, Vercel reads vercel.json. Keeping both means the
    site can move between them without the redirects quietly disappearing. */
 fs.writeFileSync(path.join(OUT, '_redirects'),
-  '/en      /    301\n/en/*    /    301\n', 'utf8');
+  '/he      /          301\n/he/*    /:splat    301\n', 'utf8');
 
 /* SECURITY HEADERS
    Cloudflare Pages serves this file natively; on Vercel it is inert, so
@@ -428,9 +432,9 @@ fs.writeFileSync(path.join(OUT, 'vercel.json'), JSON.stringify({
      path before the redirect table is consulted, so a bare "/he" source never
      sees the request that arrives as "/he/". */
   redirects: [
-    { source: '/en', destination: '/', permanent: true },
-    { source: '/en/', destination: '/', permanent: true },
-    { source: '/en/:path*', destination: '/', permanent: true }
+    { source: '/he', destination: '/', permanent: true },
+    { source: '/he/', destination: '/', permanent: true },
+    { source: '/he/:path*', destination: '/:path*', permanent: true }
   ]
 }, null, 2) + '\n', 'utf8');
 

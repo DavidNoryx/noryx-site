@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Accessibility Statement | Noryx Technologies</title>
-<meta name="description" content="Noryx wants this site to be usable by everyone, including people who browse with a screen reader, a keyboard alone, or with the display adjusted to suit them.">
+<title>הצהרת נגישות | נוריקס טכנולוגיות</title>
+<meta name="description" content="נוריקס רוצה שהאתר הזה יהיה שמיש לכל אחד, כולל מי שגולש עם קורא מסך, עם מקלדת בלבד, או עם תצוגה מותאמת לצרכים שלו.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://noryx.io/accessibility/">
-<link rel="alternate" hreflang="en" href="https://noryx.io/accessibility/">
-<link rel="alternate" hreflang="he" href="https://noryx.io/he/accessibility/">
+<link rel="alternate" hreflang="en" href="https://noryx.io/en/accessibility/">
+<link rel="alternate" hreflang="he" href="https://noryx.io/accessibility/">
 <link rel="alternate" hreflang="x-default" href="https://noryx.io/accessibility/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +186,120 @@ html[data-a11y-links] .a11y-stmt{background:none !important;outline:none !import
 .form-consent{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
 .form-consent a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 
+/* ============================================================
+   30.11.2026: Zak's feedback. Hero is the site pulled apart into
+   its layers; scrolling (--xr) separates them and exposes the services.
+   ============================================================ */
+.xr-media{background:linear-gradient(180deg,#F4F8FB 0%,#E7EFF5 100%)}
+.xr-media::before{background-image:linear-gradient(rgba(18,97,140,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(18,97,140,.06) 1px,transparent 1px);background-size:48px 48px}
+.xr-stack{position:absolute;top:84px;bottom:24px;inset-inline-end:var(--shell);width:min(46vw,620px);display:flex;align-items:center;z-index:2}
+.xr-stack .isostack{max-height:100%}
+.xray .iso-float{animation:none}
+.xray .iso-l1{transform:translateY(calc((1 - var(--xr,0)) * 120px))}
+.xray .iso-l3{transform:translateY(calc((1 - var(--xr,0)) * -97px));opacity:calc(.2 + .8*var(--xr,0))}
+.xray .iso-tie{opacity:var(--xr,0)}
+html[dir="rtl"] .xray{justify-content:flex-start}
+.xr-copy{max-width:min(46vw,600px)}
+.xr-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media (max-width:720px){
+  .xr-stack{position:relative;inset:auto;width:auto;height:100%;padding:70px 20px 10px;margin-inline:auto;max-width:420px}
+  .xr-copy{max-width:none}
+}
+
+/* field cards carry their sub-services */
+.field-card .fl{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:7px;font-size:14.5px;color:var(--ink-2)}
+.field-card .fl li{position:relative;padding-inline-start:16px}
+.field-card .fl li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:2px;background:var(--accent)}
+
+/* transparency track */
+.track{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.track::before{content:"";position:absolute;top:9px;inset-inline:10% ;height:2px;background:linear-gradient(90deg,var(--accent),var(--cyan-bright,#35C8DC))}
+.track li{position:relative;text-align:center;padding:0 6px;display:grid;gap:4px;justify-items:center}
+.track i{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--accent);display:block;position:relative;z-index:1;margin-bottom:8px}
+.track li:last-child i{background:var(--accent)}
+.track b{font-size:15px;color:var(--ink)}
+.track span{font-size:13px;color:var(--ink-2)}
+.promises{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.promise{background:var(--panel,#fff);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:8px}
+.promise b{font-size:16.5px;color:var(--ink)}
+.promise span{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+@media (max-width:860px){
+  .track{grid-template-columns:1fr;gap:16px;justify-items:start}
+  .track::before{top:10px;bottom:10px;inset-inline:9px auto;width:2px;height:auto;background:var(--accent)}
+  .track li{grid-template-columns:20px auto;justify-items:start;text-align:start;column-gap:14px;padding:0}
+  .track i{grid-row:span 2;margin:0}
+  .promises{grid-template-columns:1fr}
+}
+
+/* service lists */
+.svc{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.svc li{display:grid;gap:3px;padding:14px 0;border-top:1px solid var(--line)}
+.svc b{font-size:16px;color:var(--ink);font-weight:600}
+.svc span{font-size:14px;color:var(--ink-2)}
+@media (max-width:760px){.svc{grid-template-columns:1fr}}
+#survey .out,#locate .ukey{margin-top:24px}
+#locate .ukey li{color:var(--ink)}
+#locate .ticks{margin-top:22px}
+.sensor-ai{border-color:var(--accent) !important}
+
+/* sample projects */
+.projects{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.proj{background:var(--panel,#fff);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.proj img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#DCE6EE}
+.proj-in{padding:18px 20px 20px;display:grid;gap:10px}
+.proj-in h3{margin:0;font-size:17px;color:var(--ink)}
+.proj dl{margin:0;display:grid;gap:8px}
+.proj dt{font-size:12px;letter-spacing:.06em;color:var(--accent);font-weight:600}
+html[lang="he"] .proj dt{letter-spacing:0;font-size:13px}
+.proj dd{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.55}
+@media (max-width:900px){.projects{grid-template-columns:1fr}}
+
+/* live demo */
+.demo{margin-top:30px;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;min-height:320px;
+  background:#0A1F2E url("assets/platform-model.jpg") center/cover no-repeat;position:relative}
+.demo iframe{width:100%;height:100%;border:0;display:block}
+.demo-go{position:absolute;inset:0;width:100%;border:0;cursor:pointer;color:#fff;display:grid;place-content:center;justify-items:center;gap:8px;
+  background:rgba(8,31,46,.55);font:inherit;transition:background .3s}
+.demo-go:hover{background:rgba(8,31,46,.4)}
+.demo-go b{font-size:20px}
+.demo-go span{font-size:14px;opacity:.85}
+.demo-play{width:64px;height:64px;border-radius:50%;background:var(--accent);position:relative;margin-bottom:6px}
+.demo-play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;transform:translateX(3px)}
+.demo-note{margin-top:12px;font-size:13px;color:var(--ink-2);max-width:80ch}
+.demo-ext{margin-top:4px;font-size:14px}
+@media (max-width:720px){.demo{aspect-ratio:3/4}}
+
+/* quote form: area on a map or KML */
+.area{display:grid;gap:10px}
+.arealab{font-size:14px;color:var(--ink-2)}
+.areabtns{display:flex;flex-wrap:wrap;gap:10px}
+.kmlbtn{position:relative;overflow:hidden;cursor:pointer}
+.kmlbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mapbox{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#areaMap{height:300px}
+.maptools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 12px;font-size:13px;color:var(--ink-2);background:var(--panel,#fff)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.areastat{margin:0;font-size:13.5px;color:var(--accent);min-height:1em}
+
+/* quick pop-up */
+.qpop{position:fixed;bottom:84px;inset-inline-end:18px;z-index:60;width:min(340px,calc(100vw - 44px));background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 18px 50px rgba(12,33,49,.22);padding:20px 20px 18px;display:grid;gap:12px}
+.qpop[hidden]{display:none}
+.qpop b{font-size:17px;color:var(--ink);padding-inline-end:26px}
+.qpop form{display:grid;gap:9px}
+.qpop .btn{width:100%;justify-content:center}
+.qx{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;font-size:24px;line-height:1;color:var(--ink-2);cursor:pointer;padding:4px 8px}
+.qok{margin:0;color:var(--accent);font-size:15px}
+
+/* floating WhatsApp, in brand colours */
+.wafloat{position:fixed;bottom:18px;inset-inline-end:18px;z-index:55;width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 24px rgba(18,97,140,.35);transition:transform .2s,background .2s}
+.wafloat:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.wafloat svg{width:26px;height:26px}
+body:has(#cookiebar:not([hidden])) .wafloat{bottom:104px}
+body:has(#cookiebar:not([hidden])) .qpop{bottom:170px}
+@media print{.wafloat,.qpop{display:none}}
+
 </style>
 
 <!-- Measurement, loaded only after consent -->
@@ -216,7 +330,7 @@ html[data-a11y-links] .a11y-stmt{background:none !important;outline:none !import
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">דילוג לתוכן</a>
 <nav class="lnav">
   <a class="brand" href="../">
     <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -226,58 +340,58 @@ html[data-a11y-links] .a11y-stmt{background:none !important;outline:none !import
     </svg>
     <span>NORYX</span>
   </a>
-  <span class="lang" role="group" aria-label="Language"><b aria-current="page">EN</b><a href="../he/accessibility/" hreflang="he">עב</a></span>
+  <span class="lang" role="group" aria-label="שפה"><a href="../en/accessibility/" hreflang="en">EN</a><b aria-current="page">עב</b></span>
 </nav>
 
 <main id="main" class="legal" tabindex="-1">
-  <h1>Accessibility Statement</h1>
-  <p class="updated">Last updated: 24 September 2026</p>
-  <p class="lede">Noryx wants this site to be usable by everyone, including people who browse with a screen reader, a keyboard alone, or with the display adjusted to suit them.</p>
-  <h2>1. Our commitment</h2>
-  <p>We treat accessibility as part of building the site, not as something added afterwards. Where we fall short we want to hear about it, and we fix what we can.</p>
-  <h2>2. The standard we work to</h2>
-  <p>This site is built to Israeli Standard IS 5568 at level AA, which is based on the international WCAG guidelines, as required by the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013. Where WCAG 2.1 level AA adds a requirement beyond that baseline, we follow it as well.</p>
-  <p>To be precise about what stands behind that: the site was built to those requirements and tested against them by us. It has not yet been surveyed by a certified accessibility surveyor. We would rather tell you that than imply an audit that has not happened.</p>
-  <h2>3. What is in place</h2>
+  <h1>הצהרת נגישות</h1>
+  <p class="updated">עודכן לאחרונה: 24 בספטמבר 2026</p>
+  <p class="lede">נוריקס רוצה שהאתר הזה יהיה שמיש לכל אחד, כולל מי שגולש עם קורא מסך, עם מקלדת בלבד, או עם תצוגה מותאמת לצרכים שלו.</p>
+  <h2>1. המחויבות שלנו</h2>
+  <p>אנחנו מתייחסים לנגישות כחלק מבניית האתר, לא כמשהו שמוסיפים בסוף. איפה שאנחנו לא עומדים בזה, אנחנו רוצים לשמוע, ומתקנים מה שאפשר.</p>
+  <h2>2. התקן שלפיו אנחנו עובדים</h2>
+  <p>האתר בנוי לפי תקן ישראלי ת"י 5568 ברמה AA, שמבוסס על הנחיות WCAG הבינלאומיות, כנדרש בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013. במקומות שבהם WCAG 2.1 ברמה AA מוסיף דרישה מעבר לבסיס הזה, אנחנו הולכים גם לפיה.</p>
+  <p>וכדי להיות מדויקים לגבי מה שעומד מאחורי זה: האתר נבנה לפי הדרישות האלה ונבדק מולן על ידינו. הוא טרם נסקר על ידי מורשה נגישות מוסמך. אנחנו מעדיפים לומר לכם את זה מאשר לרמוז על בדיקה שלא נעשתה.</p>
+  <h2>3. מה קיים באתר</h2>
   <ul>
-    <li>Every page can be operated with a keyboard alone, and a "skip to content" link is the first thing focus reaches.</li>
-    <li>Headings, landmarks and lists use real semantic markup, so a screen reader can navigate the structure.</li>
-    <li>Every form field has a visible, permanently associated label. Errors are announced, not only shown in colour.</li>
-    <li>Every meaningful image carries alternative text. Purely decorative graphics are hidden from screen readers so they do not create noise.</li>
-    <li>Both videos on the site are silent and carry no speech, so no captions are needed to understand them.</li>
-    <li>The site respects the operating system "reduce motion" setting: when it is on, the scroll animations stop.</li>
-    <li>The layout works from a narrow phone up to a large desktop, and text can be enlarged without content being lost.</li>
-    <li>Both languages are marked up correctly, including right-to-left direction for Hebrew.</li>
+    <li>אפשר להפעיל כל עמוד עם מקלדת בלבד, וקישור "דילוג לתוכן" הוא הדבר הראשון שהפוקוס מגיע אליו.</li>
+    <li>כותרות, אזורי ניווט ורשימות בנויים בתגיות סמנטיות אמיתיות, כך שקורא מסך יכול לנווט לפי המבנה.</li>
+    <li>לכל שדה בטופס יש תווית גלויה שמקושרת אליו באופן קבוע. שגיאות מוכרזות, לא רק מסומנות בצבע.</li>
+    <li>לכל תמונה בעלת משמעות יש טקסט חלופי. גרפיקה דקורטיבית בלבד מוסתרת מקוראי מסך כדי שלא תייצר רעש.</li>
+    <li>שני הסרטונים באתר שקטים ואין בהם דיבור, ולכן אין צורך בכתוביות כדי להבין אותם.</li>
+    <li>האתר מכבד את הגדרת "הפחתת תנועה" של מערכת ההפעלה: כשהיא דולקת, אנימציות הגלילה נעצרות.</li>
+    <li>הפריסה עובדת מפלאפון צר ועד מסך שולחני גדול, ואפשר להגדיל טקסט בלי לאבד תוכן.</li>
+    <li>שתי השפות מסומנות נכון בקוד, כולל כיוון מימין לשמאל לעברית.</li>
   </ul>
-  <h2>4. The accessibility menu</h2>
-  <p>A button in the bottom corner of every page opens an accessibility menu. It offers larger or smaller text, a high contrast mode, a greyscale mode, highlighted links, and permanently visible keyboard focus outlines. Your choice is remembered on your device for the next visit, and one button resets everything.</p>
-  <p>The menu is a supplement, not a substitute. The site is built to work with the assistive technology you already use — the menu is there for people who would rather adjust the page itself.</p>
-  <h2 class="flagged">5. Where we are not there yet</h2>
-  <p>We would rather state this plainly than claim a level we have not reached:</p>
+  <h2>4. תפריט הנגישות</h2>
+  <p>כפתור בפינה התחתונה של כל עמוד פותח תפריט נגישות. יש בו הגדלה והקטנה של הטקסט, מצב ניגודיות גבוהה, מצב גווני אפור, הדגשת קישורים, וסימון פוקוס מקלדת שנשאר גלוי תמיד. הבחירה שלכם נשמרת על המכשיר לביקור הבא, וכפתור אחד מאפס הכול.</p>
+  <p>התפריט הוא תוספת, לא תחליף. האתר בנוי לעבוד עם טכנולוגיית הסיוע שכבר יש לכם — התפריט נועד למי שמעדיף להתאים את העמוד עצמו.</p>
+  <h2 class="flagged">5. איפה אנחנו עדיין לא שלמים</h2>
+  <p>אנחנו מעדיפים לומר את זה בפה מלא מאשר לטעון לרמה שלא הגענו אליה:</p>
   <ul>
-    <li>The interactive three-dimensional and scroll-driven visuals are decorative demonstrations. They are hidden from screen readers, and the information they illustrate is written out in text nearby — but the visual experience itself is not available through a screen reader.</li>
-    <li>Engineering files we deliver in project formats such as DWG, RVT and IFC are not accessible documents by nature, and are supplied under project contracts rather than through this site.</li>
-    <li>Pages or components we add in future may briefly fall short until they are reviewed.</li>
+    <li>החזותיים התלת-ממדיים והאינטראקטיביים שמופעלים בגלילה הם הדגמה דקורטיבית. הם מוסתרים מקוראי מסך, והמידע שהם ממחישים כתוב בטקסט בסמוך — אבל החוויה החזותית עצמה לא זמינה דרך קורא מסך.</li>
+    <li>קבצים הנדסיים שאנחנו מספקים בפורמטים של פרויקט כמו DWG, RVT ו-IFC אינם מסמכים נגישים מעצם טבעם, ונמסרים במסגרת חוזי פרויקט ולא דרך האתר הזה.</li>
+    <li>עמודים או רכיבים שנוסיף בעתיד עלולים לא לעמוד בתקן לזמן קצר, עד שייבדקו.</li>
   </ul>
-  <h2>6. Found a problem? Tell us</h2>
-  <p>If something on this site blocked you, please get in touch and say what you were trying to do and what got in the way. That report is the most useful thing we can receive, and we treat it as a priority.</p>
+  <h2>6. נתקלתם בבעיה? ספרו לנו</h2>
+  <p>אם משהו באתר חסם אתכם, פנו אלינו ותארו מה ניסיתם לעשות ומה הפריע. דיווח כזה הוא הדבר הכי שימושי שאנחנו יכולים לקבל, ואנחנו מטפלים בו בעדיפות.</p>
   <dl class="lcontact">
-    <dt>Name</dt><dd>Zak Lumbroso</dd>
-    <dt>Email</dt><dd><a href="mailto:office@noryx.io" class="ltr">office@noryx.io</a></dd>
-    <dt>Phone</dt><dd><a href="tel:+972543936936" class="ltr">054-393-6936</a></dd>
-    <dt>Response time</dt><dd>Within 5 business days</dd>
+    <dt>שם</dt><dd>זק לומברוזו</dd>
+    <dt>אימייל</dt><dd><a href="mailto:office@noryx.io" class="ltr">office@noryx.io</a></dd>
+    <dt>טלפון</dt><dd><a href="tel:+972543936936" class="ltr">054-393-6936</a></dd>
+    <dt>זמן תגובה</dt><dd>עד 5 ימי עסקים</dd>
   </dl>
-  <h2>7. Status of this statement</h2>
-  <p>This statement describes the state of the site on the date shown at the top of the page, based on our own review. It is reviewed again whenever the site changes materially.</p>
+  <h2>7. מעמד ההצהרה</h2>
+  <p>ההצהרה הזו מתארת את מצב האתר בתאריך המופיע בראש העמוד, על בסיס בדיקה שערכנו בעצמנו. היא נבדקת מחדש בכל שינוי מהותי באתר.</p>
 </main>
 
 <footer>
   <div class="foot-legal">
-    <a href="../privacy/">Privacy Policy</a>
-    <a href="../terms/">Terms of Use</a>
-    <a href="../accessibility/" aria-current="page">Accessibility Statement</a>
+    <a href="../privacy/">מדיניות פרטיות</a>
+    <a href="../terms/">תנאי שימוש</a>
+    <a href="../accessibility/" aria-current="page">הצהרת נגישות</a>
   </div>
-  <span>Noryx Technologies &middot; noryx.io</span>
+  <span>נוריקס טכנולוגיות &middot; noryx.io</span>
 </footer>
 
 <!-- ACCESSIBILITY MENU
@@ -293,28 +407,28 @@ html[data-a11y-links] .a11y-stmt{background:none !important;outline:none !import
       <path d="M12 8.6v5.1"/>
       <path d="m8.6 21 3.4-7.3 3.4 7.3"/>
     </svg>
-    <span class="vhide" data-i18n="a11y.open">Accessibility menu</span>
+    <span class="vhide" data-i18n="a11y.open">תפריט נגישות</span>
   </button>
 
   <div class="a11y-panel" id="a11ypanel" role="dialog" aria-labelledby="a11yttl" hidden>
-    <h2 id="a11yttl" data-i18n="a11y.title">Accessibility</h2>
+    <h2 id="a11yttl" data-i18n="a11y.title">נגישות</h2>
 
     <div class="a11y-row">
-      <span data-i18n="a11y.text">Text size</span>
+      <span data-i18n="a11y.text">גודל טקסט</span>
       <span class="a11y-steps">
-        <button type="button" id="a11yless">&minus;<span class="vhide" data-i18n="a11y.less">Decrease text size</span></button>
+        <button type="button" id="a11yless">&minus;<span class="vhide" data-i18n="a11y.less">הקטנת הטקסט</span></button>
         <output id="a11ysize" for="a11yless a11ymore">100%</output>
-        <button type="button" id="a11ymore">+<span class="vhide" data-i18n="a11y.more">Increase text size</span></button>
+        <button type="button" id="a11ymore">+<span class="vhide" data-i18n="a11y.more">הגדלת הטקסט</span></button>
       </span>
     </div>
 
-    <button class="a11y-toggle" type="button" data-mode="contrast" aria-pressed="false"><span data-i18n="a11y.contrast">High contrast</span><i aria-hidden="true"></i></button>
-    <button class="a11y-toggle" type="button" data-mode="gray" aria-pressed="false"><span data-i18n="a11y.gray">Greyscale</span><i aria-hidden="true"></i></button>
-    <button class="a11y-toggle" type="button" data-mode="links" aria-pressed="false"><span data-i18n="a11y.links">Highlight links</span><i aria-hidden="true"></i></button>
-    <button class="a11y-toggle" type="button" data-mode="focus" aria-pressed="false"><span data-i18n="a11y.focus">Keyboard focus outline</span><i aria-hidden="true"></i></button>
+    <button class="a11y-toggle" type="button" data-mode="contrast" aria-pressed="false"><span data-i18n="a11y.contrast">ניגודיות גבוהה</span><i aria-hidden="true"></i></button>
+    <button class="a11y-toggle" type="button" data-mode="gray" aria-pressed="false"><span data-i18n="a11y.gray">גווני אפור</span><i aria-hidden="true"></i></button>
+    <button class="a11y-toggle" type="button" data-mode="links" aria-pressed="false"><span data-i18n="a11y.links">הדגשת קישורים</span><i aria-hidden="true"></i></button>
+    <button class="a11y-toggle" type="button" data-mode="focus" aria-pressed="false"><span data-i18n="a11y.focus">סימון פוקוס מקלדת</span><i aria-hidden="true"></i></button>
 
-    <button class="a11y-reset" type="button" id="a11yreset" data-i18n="a11y.reset">Reset all</button>
-    <a class="a11y-stmt" href="../accessibility/" data-i18n="a11y.stmt">Read our accessibility statement</a>
+    <button class="a11y-reset" type="button" id="a11yreset" data-i18n="a11y.reset">איפוס הכול</button>
+    <a class="a11y-stmt" href="../accessibility/" data-i18n="a11y.stmt">להצהרת הנגישות המלאה</a>
   </div>
 </div>
 

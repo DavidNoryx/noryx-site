@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terms of Use | Noryx Technologies</title>
-<meta name="description" content="These terms govern your use of noryx.io. The section on engineering reliance is the one that matters most — please read it before acting on anything you see here.">
+<title>תנאי שימוש | נוריקס טכנולוגיות</title>
+<meta name="description" content="התנאים האלה חלים על השימוש שלכם ב-noryx.io. הסעיף על הסתמכות הנדסית הוא החשוב מכולם — קראו אותו לפני שאתם פועלים על סמך משהו שראיתם כאן.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://noryx.io/terms/">
-<link rel="alternate" hreflang="en" href="https://noryx.io/terms/">
-<link rel="alternate" hreflang="he" href="https://noryx.io/he/terms/">
+<link rel="alternate" hreflang="en" href="https://noryx.io/en/terms/">
+<link rel="alternate" hreflang="he" href="https://noryx.io/terms/">
 <link rel="alternate" hreflang="x-default" href="https://noryx.io/terms/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +186,120 @@ html[data-a11y-links] .a11y-stmt{background:none !important;outline:none !import
 .form-consent{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
 .form-consent a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 
+/* ============================================================
+   30.11.2026: Zak's feedback. Hero is the site pulled apart into
+   its layers; scrolling (--xr) separates them and exposes the services.
+   ============================================================ */
+.xr-media{background:linear-gradient(180deg,#F4F8FB 0%,#E7EFF5 100%)}
+.xr-media::before{background-image:linear-gradient(rgba(18,97,140,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(18,97,140,.06) 1px,transparent 1px);background-size:48px 48px}
+.xr-stack{position:absolute;top:84px;bottom:24px;inset-inline-end:var(--shell);width:min(46vw,620px);display:flex;align-items:center;z-index:2}
+.xr-stack .isostack{max-height:100%}
+.xray .iso-float{animation:none}
+.xray .iso-l1{transform:translateY(calc((1 - var(--xr,0)) * 120px))}
+.xray .iso-l3{transform:translateY(calc((1 - var(--xr,0)) * -97px));opacity:calc(.2 + .8*var(--xr,0))}
+.xray .iso-tie{opacity:var(--xr,0)}
+html[dir="rtl"] .xray{justify-content:flex-start}
+.xr-copy{max-width:min(46vw,600px)}
+.xr-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media (max-width:720px){
+  .xr-stack{position:relative;inset:auto;width:auto;height:100%;padding:70px 20px 10px;margin-inline:auto;max-width:420px}
+  .xr-copy{max-width:none}
+}
+
+/* field cards carry their sub-services */
+.field-card .fl{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:7px;font-size:14.5px;color:var(--ink-2)}
+.field-card .fl li{position:relative;padding-inline-start:16px}
+.field-card .fl li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:2px;background:var(--accent)}
+
+/* transparency track */
+.track{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.track::before{content:"";position:absolute;top:9px;inset-inline:10% ;height:2px;background:linear-gradient(90deg,var(--accent),var(--cyan-bright,#35C8DC))}
+.track li{position:relative;text-align:center;padding:0 6px;display:grid;gap:4px;justify-items:center}
+.track i{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--accent);display:block;position:relative;z-index:1;margin-bottom:8px}
+.track li:last-child i{background:var(--accent)}
+.track b{font-size:15px;color:var(--ink)}
+.track span{font-size:13px;color:var(--ink-2)}
+.promises{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.promise{background:var(--panel,#fff);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:8px}
+.promise b{font-size:16.5px;color:var(--ink)}
+.promise span{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+@media (max-width:860px){
+  .track{grid-template-columns:1fr;gap:16px;justify-items:start}
+  .track::before{top:10px;bottom:10px;inset-inline:9px auto;width:2px;height:auto;background:var(--accent)}
+  .track li{grid-template-columns:20px auto;justify-items:start;text-align:start;column-gap:14px;padding:0}
+  .track i{grid-row:span 2;margin:0}
+  .promises{grid-template-columns:1fr}
+}
+
+/* service lists */
+.svc{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.svc li{display:grid;gap:3px;padding:14px 0;border-top:1px solid var(--line)}
+.svc b{font-size:16px;color:var(--ink);font-weight:600}
+.svc span{font-size:14px;color:var(--ink-2)}
+@media (max-width:760px){.svc{grid-template-columns:1fr}}
+#survey .out,#locate .ukey{margin-top:24px}
+#locate .ukey li{color:var(--ink)}
+#locate .ticks{margin-top:22px}
+.sensor-ai{border-color:var(--accent) !important}
+
+/* sample projects */
+.projects{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.proj{background:var(--panel,#fff);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.proj img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#DCE6EE}
+.proj-in{padding:18px 20px 20px;display:grid;gap:10px}
+.proj-in h3{margin:0;font-size:17px;color:var(--ink)}
+.proj dl{margin:0;display:grid;gap:8px}
+.proj dt{font-size:12px;letter-spacing:.06em;color:var(--accent);font-weight:600}
+html[lang="he"] .proj dt{letter-spacing:0;font-size:13px}
+.proj dd{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.55}
+@media (max-width:900px){.projects{grid-template-columns:1fr}}
+
+/* live demo */
+.demo{margin-top:30px;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;min-height:320px;
+  background:#0A1F2E url("assets/platform-model.jpg") center/cover no-repeat;position:relative}
+.demo iframe{width:100%;height:100%;border:0;display:block}
+.demo-go{position:absolute;inset:0;width:100%;border:0;cursor:pointer;color:#fff;display:grid;place-content:center;justify-items:center;gap:8px;
+  background:rgba(8,31,46,.55);font:inherit;transition:background .3s}
+.demo-go:hover{background:rgba(8,31,46,.4)}
+.demo-go b{font-size:20px}
+.demo-go span{font-size:14px;opacity:.85}
+.demo-play{width:64px;height:64px;border-radius:50%;background:var(--accent);position:relative;margin-bottom:6px}
+.demo-play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;transform:translateX(3px)}
+.demo-note{margin-top:12px;font-size:13px;color:var(--ink-2);max-width:80ch}
+.demo-ext{margin-top:4px;font-size:14px}
+@media (max-width:720px){.demo{aspect-ratio:3/4}}
+
+/* quote form: area on a map or KML */
+.area{display:grid;gap:10px}
+.arealab{font-size:14px;color:var(--ink-2)}
+.areabtns{display:flex;flex-wrap:wrap;gap:10px}
+.kmlbtn{position:relative;overflow:hidden;cursor:pointer}
+.kmlbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mapbox{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#areaMap{height:300px}
+.maptools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 12px;font-size:13px;color:var(--ink-2);background:var(--panel,#fff)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.areastat{margin:0;font-size:13.5px;color:var(--accent);min-height:1em}
+
+/* quick pop-up */
+.qpop{position:fixed;bottom:84px;inset-inline-end:18px;z-index:60;width:min(340px,calc(100vw - 44px));background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 18px 50px rgba(12,33,49,.22);padding:20px 20px 18px;display:grid;gap:12px}
+.qpop[hidden]{display:none}
+.qpop b{font-size:17px;color:var(--ink);padding-inline-end:26px}
+.qpop form{display:grid;gap:9px}
+.qpop .btn{width:100%;justify-content:center}
+.qx{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;font-size:24px;line-height:1;color:var(--ink-2);cursor:pointer;padding:4px 8px}
+.qok{margin:0;color:var(--accent);font-size:15px}
+
+/* floating WhatsApp, in brand colours */
+.wafloat{position:fixed;bottom:18px;inset-inline-end:18px;z-index:55;width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 24px rgba(18,97,140,.35);transition:transform .2s,background .2s}
+.wafloat:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.wafloat svg{width:26px;height:26px}
+body:has(#cookiebar:not([hidden])) .wafloat{bottom:104px}
+body:has(#cookiebar:not([hidden])) .qpop{bottom:170px}
+@media print{.wafloat,.qpop{display:none}}
+
 </style>
 
 <!-- Measurement, loaded only after consent -->
@@ -216,7 +330,7 @@ html[data-a11y-links] .a11y-stmt{background:none !important;outline:none !import
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">דילוג לתוכן</a>
 <nav class="lnav">
   <a class="brand" href="../">
     <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -226,67 +340,67 @@ html[data-a11y-links] .a11y-stmt{background:none !important;outline:none !import
     </svg>
     <span>NORYX</span>
   </a>
-  <span class="lang" role="group" aria-label="Language"><b aria-current="page">EN</b><a href="../he/terms/" hreflang="he">עב</a></span>
+  <span class="lang" role="group" aria-label="שפה"><a href="../en/terms/" hreflang="en">EN</a><b aria-current="page">עב</b></span>
 </nav>
 
 <main id="main" class="legal" tabindex="-1">
-  <h1>Terms of Use</h1>
-  <p class="updated">Last updated: 24 September 2026</p>
-  <p class="lede">These terms govern your use of noryx.io. The section on engineering reliance is the one that matters most — please read it before acting on anything you see here.</p>
-  <h2>1. Accepting these terms, and who you are dealing with</h2>
-  <p>Using this website means you accept these terms. If you do not accept them, please do not use the site. The party behind this site, and behind any proposal you receive from it, is:</p>
+  <h1>תנאי שימוש</h1>
+  <p class="updated">עודכן לאחרונה: 24 בספטמבר 2026</p>
+  <p class="lede">התנאים האלה חלים על השימוש שלכם ב-noryx.io. הסעיף על הסתמכות הנדסית הוא החשוב מכולם — קראו אותו לפני שאתם פועלים על סמך משהו שראיתם כאן.</p>
+  <h2>1. הסכמה לתנאים, ומול מי אתם עומדים</h2>
+  <p>שימוש באתר הזה מהווה הסכמה לתנאים. מי שלא מסכים להם מתבקש לא להשתמש באתר. הגורם שעומד מאחורי האתר, ומאחורי כל הצעה שתקבלו דרכו, הוא:</p>
   <dl class="lcontact">
-    <dt>Name</dt><dd>Noryx Technologies</dd>
-    <dt>Legal form</dt><dd>A partnership registered in Israel</dd>
-    <dt>Registration number</dt><dd><span class="ltr">558622288</span></dd>
-    <dt>Registered address</dt><dd>Dam HaMakabim 28, Modiin, Israel</dd>
-    <dt>Email</dt><dd><a href="mailto:office@noryx.io" class="ltr">office@noryx.io</a></dd>
-    <dt>Phone</dt><dd><a href="tel:+972543936936" class="ltr">054-393-6936</a></dd>
+    <dt>שם</dt><dd>נוריקס טכנולוגיות</dd>
+    <dt>צורת התאגדות</dt><dd>שותפות הרשומה בישראל</dd>
+    <dt>מספר רישום</dt><dd><span class="ltr">558622288</span></dd>
+    <dt>כתובת רשומה</dt><dd>דם המכבים 28, מודיעין, ישראל</dd>
+    <dt>אימייל</dt><dd><a href="mailto:office@noryx.io" class="ltr">office@noryx.io</a></dd>
+    <dt>טלפון</dt><dd><a href="tel:+972543936936" class="ltr">054-393-6936</a></dd>
   </dl>
-  <h2>2. Intellectual property</h2>
-  <p>Everything on this site belongs to Noryx or is used by Noryx under licence. That includes, without limiting the general rule:</p>
+  <h2>2. קניין רוחני</h2>
+  <p>כל מה שנמצא באתר הזה שייך לנוריקס או שנוריקס עושה בו שימוש ברישיון. זה כולל, בלי לגרוע מהכלל:</p>
   <ul>
-    <li>Three-dimensional models, point clouds, scans and any derived geometry.</li>
-    <li>The source code of this site and of the viewing platform it demonstrates.</li>
-    <li>All text, headings and descriptive copy, in both languages.</li>
-    <li>The Noryx name, logo, colour system and visual identity.</li>
-    <li>Photography, video, diagrams and illustrations.</li>
+    <li>מודלים תלת-ממדיים, עננֵי נקודות, סריקות וכל גיאומטריה נגזרת.</li>
+    <li>קוד המקור של האתר ושל פלטפורמת הצפייה שהוא מדגים.</li>
+    <li>כל הטקסטים, הכותרות והתוכן התיאורי, בשתי השפות.</li>
+    <li>השם נוריקס, הלוגו, מערכת הצבעים והזהות החזותית.</li>
+    <li>צילומים, וידאו, תרשימים ואיורים.</li>
   </ul>
-  <p>You may not copy, reproduce, publish, distribute, modify, reverse engineer, scrape or otherwise extract any of it, nor use it to train a machine learning model, without our prior written permission. Quoting a short passage with a link back to the source is fine.</p>
-  <h2 class="flagged">3. What the site is not: engineering reliance</h2>
-  <p>The models, scans, depths, coordinates, colour-coded utility runs and every other visual on this site are illustrative. They are published to show what our work looks like. They are general information and nothing more.</p>
-  <p>They are not a survey. They are not an engineering opinion. They are not a stamped or signed as-built record, and they are not a basis on which to plan or carry out excavation, drilling or any other ground work. No duty of care arises from anything published on this site.</p>
-  <p>Noryx deliverables you may rely on are the ones issued to you under a signed project contract, identified as such, and bearing the signature of the qualified professional responsible for them. If it did not arrive that way, it is not a deliverable.</p>
-  <p>The same applies before a contract exists. Nothing on this site, and nothing said in an enquiry, a call, a meeting or a draft proposal, is a representation you may rely on in deciding to excavate, to build, to price a tender or to commit to a programme. Only the signed contract and the deliverables issued under it carry that weight.</p>
-  <p>Locating underground utilities is subject to site conditions, soil, depth, material and the limits of the physics involved. Accuracy is described against the quality levels of ASCE 38-22 and is always stated per deliverable. No survey method, ours included, identifies every buried element with certainty, and statutory excavation procedures apply regardless of what any survey shows.</p>
-  <h2>4. Commercial terms</h2>
-  <p>Nothing on this site is an offer. Scope, price, schedule, deliverable formats, accuracy levels, cancellation and every other commercial term are set exclusively in the individual proposal or contract signed between Noryx and the client. Where this site and a signed contract disagree, the contract governs.</p>
-  <h2>5. The site is provided as is</h2>
-  <p>We work to keep the site accurate and available, but we do not warrant that it will be uninterrupted, error free, or free of anything harmful. We may change or withdraw any part of it at any time.</p>
-  <h2 class="flagged">6. Limitation of liability</h2>
-  <p>To the fullest extent permitted by law, Noryx is not liable for any indirect, consequential or incidental loss arising from use of this site or reliance on its content, including lost profit, loss of opportunity, delay, or damage caused during excavation or ground work.</p>
-  <p>For any direct loss arising from this website, the total liability of Noryx is limited to ILS 1,000. This clause governs the website. Liability under a signed project contract is governed by that contract, which sets its own limits.</p>
-  <p>Any claim arising from this website must be brought within twelve months of the event giving rise to it.</p>
-  <p>Nothing in these terms limits liability that the law does not permit to be limited, including liability for bodily injury caused by negligence and for fraud.</p>
-  <h2>7. Indemnity</h2>
-  <p>If you use this site or its content in breach of these terms, and that brings a third party claim, a regulatory demand or a legal cost upon Noryx, you will indemnify Noryx for it. This applies in particular to copying our models, scans or imagery, and to presenting anything from this site to a third party as a survey or as engineering advice.</p>
-  <h2>8. Links to other sites</h2>
-  <p>Where we link somewhere else, we do not control what is there and are not responsible for it.</p>
-  <h2>9. Governing law</h2>
-  <p>These terms are governed by the laws of the State of Israel. The competent courts of Tel Aviv-Jaffa have exclusive jurisdiction.</p>
-  <h2>10. If one clause fails</h2>
-  <p>If a court finds any clause here unenforceable, that clause is narrowed to what the law does allow, or removed if it cannot be narrowed, and the rest of these terms continue in force. Not enforcing a right on one occasion does not waive it.</p>
-  <h2>11. Changes to these terms</h2>
-  <p>We may update these terms. The date at the top of the page shows when they last changed.</p>
+  <p>אסור להעתיק, לשכפל, לפרסם, להפיץ, לשנות, לבצע הנדסה לאחור, לגרד או לחלץ בכל דרך אחרת כל חלק מזה, וגם לא להשתמש בזה לאימון מודל למידת מכונה, בלי אישור שלנו מראש ובכתב. ציטוט קטע קצר עם קישור למקור הוא בסדר.</p>
+  <h2 class="flagged">3. מה האתר אינו: הסתמכות הנדסית</h2>
+  <p>המודלים, הסריקות, העומקים, הקואורדינטות, קווי התשתית הצבועים וכל שאר החזותיים באתר הזה הם להמחשה. הם מתפרסמים כדי להראות איך העבודה שלנו נראית. הם מידע כללי ותו לא.</p>
+  <p>הם אינם מדידה. הם אינם חוות דעת הנדסית. הם אינם תיעוד As-Built חתום או מוחתם, והם אינם בסיס לתכנון או לביצוע חפירה, קידוח או כל עבודת קרקע אחרת. שום חובת זהירות לא נוצרת מדבר שמתפרסם באתר הזה.</p>
+  <p>התוצרים של נוריקס שמותר להסתמך עליהם הם אלה שנמסרים לכם במסגרת חוזה פרויקט חתום, מסומנים ככאלה, ונושאים את חתימת בעל המקצוע המוסמך האחראי עליהם. מה שלא הגיע ככה — אינו תוצר.</p>
+  <p>הדבר נכון גם לפני שנחתם חוזה. שום דבר באתר הזה, ושום דבר שנאמר בפנייה, בשיחה, בפגישה או בטיוטת הצעה, אינו מצג שמותר להסתמך עליו בהחלטה לחפור, לבנות, לתמחר מכרז או להתחייב ללוח זמנים. רק החוזה החתום והתוצרים שנמסרים מכוחו נושאים את המשקל הזה.</p>
+  <p>איתור תשתיות תת-קרקעיות מושפע מתנאי השטח, מסוג הקרקע, מהעומק, מהחומר ומגבולות הפיזיקה עצמה. הדיוק מתואר מול רמות האיכות של תקן ASCE 38-22 ותמיד מצוין לכל תוצר בנפרד. שום שיטת מדידה, שלנו כולל, לא מזהה בוודאות כל אלמנט קבור, והנהלים הסטטוטוריים לחפירה חלים בלי קשר למה שמדידה כלשהי מראה.</p>
+  <h2>4. תנאים מסחריים</h2>
+  <p>שום דבר באתר הזה אינו הצעה מחייבת. היקף, מחיר, לוח זמנים, פורמטים של תוצרים, רמות דיוק, ביטול וכל תנאי מסחרי אחר נקבעים אך ורק בהצעה או בחוזה הפרטני שנחתם בין נוריקס ללקוח. במקרה של סתירה בין האתר לחוזה חתום — החוזה גובר.</p>
+  <h2>5. האתר ניתן כמות שהוא</h2>
+  <p>אנחנו משתדלים לשמור על האתר מדויק וזמין, אבל לא מתחייבים שהוא יפעל ברציפות, בלי תקלות או בלי גורם מזיק כלשהו. אנחנו רשאים לשנות או להסיר כל חלק ממנו בכל עת.</p>
+  <h2 class="flagged">6. הגבלת אחריות</h2>
+  <p>במידה המרבית שהדין מתיר, נוריקס לא תישא באחריות לנזק עקיף, תוצאתי או נלווה שנגרם משימוש באתר הזה או מהסתמכות על תוכנו, לרבות אובדן רווח, אובדן הזדמנות, עיכוב, או נזק שנגרם במהלך חפירה או עבודות קרקע.</p>
+  <p>לכל נזק ישיר שמקורו באתר הזה, אחריותה הכוללת של נוריקס מוגבלת לסך של 1,000 ש"ח. הסעיף הזה חל על האתר. אחריות מכוח חוזה פרויקט חתום נקבעת באותו חוזה, שבו נקבעות מגבלות משלו.</p>
+  <p>כל תביעה שמקורה באתר הזה תוגש בתוך שנים עשר חודשים מהאירוע שהקים אותה.</p>
+  <p>אין בתנאים האלה כדי להגביל אחריות שהדין אינו מתיר להגביל, לרבות אחריות לנזק גוף שנגרם ברשלנות ואחריות לתרמית.</p>
+  <h2>7. שיפוי</h2>
+  <p>אם תשתמשו באתר או בתוכנו בניגוד לתנאים האלה, וכתוצאה מכך תופנה כלפי נוריקס תביעת צד שלישי, דרישה רגולטורית או הוצאה משפטית, תשפו את נוריקס בגינה. הדבר חל במיוחד על העתקת המודלים, הסריקות או התמונות שלנו, ועל הצגת תוכן כלשהו מהאתר בפני צד שלישי כמדידה או כייעוץ הנדסי.</p>
+  <h2>8. קישורים לאתרים אחרים</h2>
+  <p>במקומות שבהם אנחנו מקשרים החוצה, אין לנו שליטה על מה שנמצא שם ואנחנו לא אחראים לזה.</p>
+  <h2>9. הדין החל</h2>
+  <p>על התנאים האלה חלים דיני מדינת ישראל. סמכות השיפוט הייחודית נתונה לבתי המשפט המוסמכים בתל אביב-יפו.</p>
+  <h2>10. אם סעיף אחד ייפול</h2>
+  <p>אם בית משפט יקבע שסעיף כלשהו כאן אינו אכיף, אותו סעיף יצומצם לגבולות שהדין מתיר, או יימחק אם אי אפשר לצמצמו, ויתר התנאים יעמדו בתוקפם. אי-אכיפה של זכות בהזדמנות אחת אינה ויתור עליה.</p>
+  <h2>11. שינוי התנאים</h2>
+  <p>אנחנו רשאים לעדכן את התנאים. התאריך בראש העמוד מציין מתי שונו לאחרונה.</p>
 </main>
 
 <footer>
   <div class="foot-legal">
-    <a href="../privacy/">Privacy Policy</a>
-    <a href="../terms/" aria-current="page">Terms of Use</a>
-    <a href="../accessibility/">Accessibility Statement</a>
+    <a href="../privacy/">מדיניות פרטיות</a>
+    <a href="../terms/" aria-current="page">תנאי שימוש</a>
+    <a href="../accessibility/">הצהרת נגישות</a>
   </div>
-  <span>Noryx Technologies &middot; noryx.io</span>
+  <span>נוריקס טכנולוגיות &middot; noryx.io</span>
 </footer>
 
 <!-- ACCESSIBILITY MENU
@@ -302,28 +416,28 @@ html[data-a11y-links] .a11y-stmt{background:none !important;outline:none !import
       <path d="M12 8.6v5.1"/>
       <path d="m8.6 21 3.4-7.3 3.4 7.3"/>
     </svg>
-    <span class="vhide" data-i18n="a11y.open">Accessibility menu</span>
+    <span class="vhide" data-i18n="a11y.open">תפריט נגישות</span>
   </button>
 
   <div class="a11y-panel" id="a11ypanel" role="dialog" aria-labelledby="a11yttl" hidden>
-    <h2 id="a11yttl" data-i18n="a11y.title">Accessibility</h2>
+    <h2 id="a11yttl" data-i18n="a11y.title">נגישות</h2>
 
     <div class="a11y-row">
-      <span data-i18n="a11y.text">Text size</span>
+      <span data-i18n="a11y.text">גודל טקסט</span>
       <span class="a11y-steps">
-        <button type="button" id="a11yless">&minus;<span class="vhide" data-i18n="a11y.less">Decrease text size</span></button>
+        <button type="button" id="a11yless">&minus;<span class="vhide" data-i18n="a11y.less">הקטנת הטקסט</span></button>
         <output id="a11ysize" for="a11yless a11ymore">100%</output>
-        <button type="button" id="a11ymore">+<span class="vhide" data-i18n="a11y.more">Increase text size</span></button>
+        <button type="button" id="a11ymore">+<span class="vhide" data-i18n="a11y.more">הגדלת הטקסט</span></button>
       </span>
     </div>
 
-    <button class="a11y-toggle" type="button" data-mode="contrast" aria-pressed="false"><span data-i18n="a11y.contrast">High contrast</span><i aria-hidden="true"></i></button>
-    <button class="a11y-toggle" type="button" data-mode="gray" aria-pressed="false"><span data-i18n="a11y.gray">Greyscale</span><i aria-hidden="true"></i></button>
-    <button class="a11y-toggle" type="button" data-mode="links" aria-pressed="false"><span data-i18n="a11y.links">Highlight links</span><i aria-hidden="true"></i></button>
-    <button class="a11y-toggle" type="button" data-mode="focus" aria-pressed="false"><span data-i18n="a11y.focus">Keyboard focus outline</span><i aria-hidden="true"></i></button>
+    <button class="a11y-toggle" type="button" data-mode="contrast" aria-pressed="false"><span data-i18n="a11y.contrast">ניגודיות גבוהה</span><i aria-hidden="true"></i></button>
+    <button class="a11y-toggle" type="button" data-mode="gray" aria-pressed="false"><span data-i18n="a11y.gray">גווני אפור</span><i aria-hidden="true"></i></button>
+    <button class="a11y-toggle" type="button" data-mode="links" aria-pressed="false"><span data-i18n="a11y.links">הדגשת קישורים</span><i aria-hidden="true"></i></button>
+    <button class="a11y-toggle" type="button" data-mode="focus" aria-pressed="false"><span data-i18n="a11y.focus">סימון פוקוס מקלדת</span><i aria-hidden="true"></i></button>
 
-    <button class="a11y-reset" type="button" id="a11yreset" data-i18n="a11y.reset">Reset all</button>
-    <a class="a11y-stmt" href="../accessibility/" data-i18n="a11y.stmt">Read our accessibility statement</a>
+    <button class="a11y-reset" type="button" id="a11yreset" data-i18n="a11y.reset">איפוס הכול</button>
+    <a class="a11y-stmt" href="../accessibility/" data-i18n="a11y.stmt">להצהרת הנגישות המלאה</a>
   </div>
 </div>
 
